@@ -7,14 +7,18 @@ var SteamStatus = require('steam-status');
 
 var status = new SteamStatus({
 	pollInterval: 30000,
+	timeToUpdate: 120000,
+	replaceNames: true,
 });
 ```
+
 ### Available options for the constructor:
 
 * ```SteamStatus([options])```
-    * ```pollInterval``` - optional. The time, in milliseconds, between polls.
-
-```pollInterval``` - default and minimum are 32000 because the API used in the plugin updates every 30 seconds and 2 seconds is insurance.
+  * ```pollInterval``` - optional. The time in milliseconds between polls. Default and minimum are 30000 because the API used in the plugin updates every 30 seconds. 0 to disable polling.
+  * ```timeToUpdate``` - optional. The time in milliseconds needed to update server status. Default is 0. For example:
+ timeToUpdate is set to 300000 (5 minutes). If 'community' server changes it status from good to minor and after 2 minutes back to good then no events will be called. But if it changes the status for longer than 5 minutes - event will be fired.
+  * ```replaceNames``` - optional. If true status names will be replaced. 'good' => 'good', 'minor' => 'slow', 'major' => 'offline'
 
 # Methods
 
