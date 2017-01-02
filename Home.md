@@ -23,7 +23,7 @@ var status = new SteamStatus({
 # Methods
 
 ### getServerStatuses(callback)
-* ```callback(err, servers)``` - required. Error null if success, servers is the response. [Example](https://crowbar.steamdb.info/Barney) of a response.
+* ```callback(err, servers)``` - required. Error null if success, servers is the response. [Example](https://crowbar.steamstat.us/Barney) of a response.
 
 Returns current steam servers statutes.
 
